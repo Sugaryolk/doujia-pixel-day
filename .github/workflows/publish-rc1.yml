@@ -1,0 +1,44 @@
+name: Publish Doujia v0.1.0-rc.1
+on:
+  push:
+    branches: [downloads-v0.1.0-rc.1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Sugaryolk/doujia-pixel-day' && github.event.before == '5568f08d8c7aa3fa981cf193a0f64a5111f10ab3' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the four public files and verify them against the reviewed manifest
+        shell: bash
+        run: |
+          set -eu
+          url=https://raw.githubusercontent.com/Sugaryolk/doujia-pixel-day/5568f08d8c7aa3fa981cf193a0f64a5111f10ab3
+          for file in SHA256SUMS.txt Doujia-VIEWE-800x480-v0.1.0-rc.1.zip Doujia-Waveshare-466-v0.1.0-rc.1.zip Doujia-Windows-v0.1.0-rc.1.zip; do
+            curl --fail --silent --show-error --retry 3 "$url/$file" -o "$file"
+          done
+          echo '55594bcbc74721045393e2c17f49e6c578ab1160c9c010e6a4af7bec26c2c0f0  SHA256SUMS.txt' | sha256sum --check -
+          sha256sum --check SHA256SUMS.txt
+      - name: Publish the three source kits at the verified main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          cat > notes.md <<'END_OF_NOTES'
+          豆荚会按时间在十个像素场景里生活，早上戴耳机坐地铁，中午捧饭团，晚上翻书。
+          
+          选与你的平台对应的一个压缩包即可。每份都有源码、原版运行素材、动作制作说明、照片换猫教程和本地配方工具。
+          
+          - **Windows** 适合 Windows x64。需要 .NET Framework 4.8 或 4.8.1 和 WebView2 Runtime。按说明编译后，右键选择豆荚、橘猫、布偶、德文或奶牛猫。
+          - **VIEWE 800×480** 仅面向 UEDX80480043E-WB-A V1.3 横屏。可触摸切换时间，按需配置天气。
+          - **Waveshare 466×466** 仅面向 ESP32-S3-Touch-AMOLED-1.75。独立运行，保留场景时钟，离线、无语音。
+          
+          想做自己的猫，先读 CAT-GUIDE.md。由 Codex 参考照片生成花色配方，预览满意后再生成独立工程。Windows 追加一个自定义选项，设备每次编入一只猫。
+          
+          本次仅提供源码。已进行 Windows 编译、六角色十幕渲染、换猫工具及设备主机测试。未在干净 Windows 电脑上全新安装，两套独立设备版均未刷机验证。请核对板型和备份，切勿把动画数据当作固件写入。
+          
+          自有代码与工具按 MIT 授权。原创美术和动画按 CC BY-NC 4.0 授权，仅限非商业使用。第三方组件保留各自条款。
+          END_OF_NOTES
+          gh release create v0.1.0-rc.1 --repo Sugaryolk/doujia-pixel-day --target 50486c56dca62adf4c66ec86dd36bbfb98b2af1c --prerelease --title '豆荚的一天 v0.1.0-rc.1 · 三端源码与换猫工具' --notes-file notes.md Doujia-*.zip SHA256SUMS.txt
