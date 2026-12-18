@@ -1,0 +1,34 @@
+{
+  "active": "doujia",
+  "characters": {
+    "doujia": {
+      "inbetweens": true,
+      "name": "豆荚",
+      "file": "doujia.bin"
+    },
+    "orange": {
+      "inbetweens": true,
+      "name": "橘猫",
+      "file": "orange.bin",
+      "combined": true
+    },
+    "ragdoll": {
+      "inbetweens": true,
+      "name": "布偶",
+      "file": "ragdoll.bin",
+      "combined": true
+    },
+    "devon": {
+      "inbetweens": true,
+      "name": "德文",
+      "file": "devon.bin",
+      "combined": true
+    },
+    "tuxedo": {
+      "inbetweens": true,
+      "name": "奶牛猫",
+      "file": "tuxedo.bin",
+      "combined": true
+    }
+  }
+}

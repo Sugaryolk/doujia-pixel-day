@@ -1,0 +1,11 @@
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+__pycache__/
+*.pyc
+*.elf
+*.exe
+*.pdb
+*.log
+*.map
