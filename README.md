@@ -6,6 +6,12 @@
 
 从左到右先看上排的豆荚、橘猫、布偶，再看下排的德文、奶牛猫和定制示例「云朵」。这是 Windows 渲染对比，实际运行时每次只显示一只。
 
+## 下载源码和换猫工具
+
+[Windows 桌宠](https://raw.githubusercontent.com/Sugaryolk/doujia-pixel-day/5568f08d8c7aa3fa981cf193a0f64a5111f10ab3/Doujia-Windows-v0.1.0-rc.1.zip) · [VIEWE 800×480 横屏](https://raw.githubusercontent.com/Sugaryolk/doujia-pixel-day/5568f08d8c7aa3fa981cf193a0f64a5111f10ab3/Doujia-VIEWE-800x480-v0.1.0-rc.1.zip) · [Waveshare 466×466 圆屏](https://raw.githubusercontent.com/Sugaryolk/doujia-pixel-day/5568f08d8c7aa3fa981cf193a0f64a5111f10ab3/Doujia-Waveshare-466-v0.1.0-rc.1.zip) · [SHA256 校验](https://raw.githubusercontent.com/Sugaryolk/doujia-pixel-day/5568f08d8c7aa3fa981cf193a0f64a5111f10ab3/SHA256SUMS.txt)
+
+v0.1.0-rc.1 提供三个独立 ZIP。只下载与你的平台相符的一份即可。想同时修改三端，可直接克隆本仓库。
+
 ## 选一个版本
 
 三个版本都提供源码、十幕动画数据和本地换猫工具。设备版各用一只猫，默认是豆荚。单端源码包只含所选平台和制作工具需要的文件。
